@@ -109,3 +109,25 @@ examples/frozen_benchmark/gwjax_frozen_4s*/
 paper_revision/
 # Local Claude Code project files (settings, notes).
 .claude/
+
+# Local-only data, results and scratch (results backed up on Drive: gwjax_referee/)
+drive_data/
+examples/NEWParameter_Estimation_*_VSCode.ipynb
+examples/data_GW150914/
+examples/data_GW170817/GW170817_GWTC-1 (2).hdf5
+examples/data_GW170817/posterior_plot.png
+examples/frozen_benchmark/posteriors/
+examples/mlgw_injection_benchmark/bbh_case/*.png
+examples/mlgw_injection_benchmark/bbh_case/bilby_bbh_case*/
+examples/referee_response/**/output.png
+examples/referee_response/**/* copy.ipynb
+examples/referee_response/**/*_WITH_RESULTS.ipynb
+examples/referee_response/**/*-1-001.zip
+examples/referee_response/gradients/*_stencil.npz
+examples/referee_response/precision/*.npz
+examples/referee_response/gwjax_runs/
+examples/referee_response/gw150914_mlgw_bbh/2026*_lvk_welch/
+examples/referee_response/gw150914_mlgw_bbh/bilby_gw150914_*/
+examples/referee_response/pp_mlgw_bbh/pp_mlgw_bbh_fixedwalk/inj_*/posterior_samples.npz
+examples/referee_response/waveform_error_budget/*.freqs.npy
+examples/test_massratio_uncertainty/
