@@ -1,0 +1,198 @@
+{
+  "gw170817": {
+    "waveform_rb_bins": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.01238468000337889,
+        "compile_s": 6.301063177000287
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 2.8816083599997455,
+        "compile_s": 6.6568900330000815
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 0.9102746300004583,
+        "compile_s": 3.0089129680002316
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 0.6831632600005833,
+        "compile_s": 2.6859683570000925
+      }
+    },
+    "rb_fixed_tc_phi": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.019689199998538243,
+        "compile_s": 10.042367016999833
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 4.644864729998517,
+        "compile_s": 10.599535242999991
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 2.0154657299985956,
+        "compile_s": 6.413128570000026
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 1.3795229200013637,
+        "compile_s": 6.096179210000173
+      }
+    },
+    "rb_tc_marg": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.0366266099990753,
+        "compile_s": 13.770548238000174
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 13.037231900000279,
+        "compile_s": 12.046638443999882
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 4.1287530600016,
+        "compile_s": 7.916717172000062
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 2.70357039999908,
+        "compile_s": 7.35824614299986
+      }
+    },
+    "rb_tc_phi_marg": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.033162439999614435,
+        "compile_s": 14.203901548000431
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 13.34427757999947,
+        "compile_s": 12.668362557000137
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 4.171056970001246,
+        "compile_s": 8.208967595999638
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 2.6877559300010034,
+        "compile_s": 7.763123827000072
+      }
+    },
+    "waveform_full_band": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.18312501999844244,
+        "compile_s": 6.470377715000268
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 111.03937474000077,
+        "compile_s": 6.567149942000015
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 36.340053649998936,
+        "compile_s": 3.043215426000188
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 26.1519971000007,
+        "compile_s": 2.6274668679998285
+      }
+    },
+    "full_fixed_tc_phi": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.3052616700006183,
+        "compile_s": 7.651152112999625
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 210.56836694999902,
+        "compile_s": 7.6338536679998015
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 83.30089741000165,
+        "compile_s": 3.5209900110000945
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 51.29898386999912,
+        "compile_s": 3.103392795000218
+      }
+    }
+  },
+  "gw170817_breakdown": {
+    "GPU NVIDIA A100-SXM4-80GB": {
+      "parts_s": {
+        "waveform": 92.39595470392821,
+        "rb_overlaps_projection": 54.495400641966334,
+        "tc_phi_marginalisation": 100.51716092098893
+      },
+      "sampler_overhead_s": 989.0014837331166
+    }
+  },
+  "gw150914_22": {
+    "waveform_td_fft": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.010517699997762975,
+        "compile_s": 2.0682285650000267
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 2.49324857999909,
+        "compile_s": 1.4746842070001094
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 1.2542293000001337,
+        "compile_s": 0.8574472850000348
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 1.0906286099998397,
+        "compile_s": 0.8306558350000159
+      }
+    },
+    "likelihood": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.012465549998523784,
+        "compile_s": 2.121669103000386
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 3.5996160299987423,
+        "compile_s": 1.5679259829998955
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 1.8883744599997954,
+        "compile_s": 0.7905710379998254
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 1.4202137300003415,
+        "compile_s": 0.7420615880000696
+      }
+    }
+  },
+  "gw150914_hm": {
+    "waveform_td_fft": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.046878390003257664,
+        "compile_s": 11.66258939699992
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 6.544210150000254,
+        "compile_s": 5.940884196999832
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 2.8997733500000322,
+        "compile_s": 4.641110604999994
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 1.914278449999074,
+        "compile_s": 4.520745635999901
+      }
+    },
+    "likelihood": {
+      "GPU NVIDIA A100-SXM4-80GB": {
+        "per_eval_ms": 0.34023389998765197,
+        "compile_s": 11.77031894699985
+      },
+      "CPU 1 core(s)": {
+        "per_eval_ms": 10.44107909999866,
+        "compile_s": 5.7621358839999175
+      },
+      "CPU 4 core(s)": {
+        "per_eval_ms": 4.867880839999543,
+        "compile_s": 4.027008854000087
+      },
+      "CPU 12 core(s)": {
+        "per_eval_ms": 3.05665948999831,
+        "compile_s": 3.9521567090000644
+      }
+    }
+  }
+}

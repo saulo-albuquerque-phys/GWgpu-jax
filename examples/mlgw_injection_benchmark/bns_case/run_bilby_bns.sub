@@ -1,0 +1,26 @@
+# HTCondor submit file for the mlgw_bns-vs-bilby BNS case on IGWN/LDG clusters.
+#
+#   condor_submit run_bilby_bns.sub
+#
+# Fill in your accounting tag (https://accounting.ligo.org) and LIGO.ORG
+# username below. The run checkpoints every 30 min, so eviction is safe:
+# resubmitting resumes from the last checkpoint. BNS runs (128 s segments,
+# TD TEOBResumS) are markedly slower per-likelihood-call than the BBH case —
+# budget more wall time.
+universe              = vanilla
+executable            = run_bilby_bns.sh
+arguments             = 16
+initialdir            = .
+log                   = condor_bns_case.log
+output                = condor_bns_case.out
+error                 = condor_bns_case.err
+request_cpus          = 16
+request_memory        = 8GB
+request_disk          = 4GB
+should_transfer_files = NO
+
+# REQUIRED on LDG — replace with your tag and albert.einstein username:
+accounting_group      = ligo.dev.o4.cbc.pe.bilby
+accounting_group_user = albert.einstein
+
+queue

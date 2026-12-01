@@ -1,0 +1,65 @@
+{
+  "info": {
+    "label": "GPU NVIDIA A100-SXM4-80GB",
+    "device": "cuda:0",
+    "platform": "gpu",
+    "device_kind": "NVIDIA A100-SXM4-80GB",
+    "cpu_cores_available": 12,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "jax": "0.7.2",
+    "gwgpu_jax": "0.1.0"
+  },
+  "results": {
+    "gw150914_hm": {
+      "n_samples": 16384,
+      "duration": 8.0,
+      "modes": "all 7",
+      "stages": {
+        "waveform_td_fft": {
+          "1": {
+            "first_call_s": 11.665360949999922,
+            "compile_s": 11.66258939699992,
+            "call_s": 0.0027715530000023136,
+            "per_eval_s": 0.0027715530000023136
+          },
+          "10": {
+            "first_call_s": 10.756052936999822,
+            "compile_s": 10.752988968999944,
+            "call_s": 0.003063967999878514,
+            "per_eval_s": 0.0003063967999878514
+          },
+          "100": {
+            "first_call_s": 11.742267613999957,
+            "compile_s": 11.737579774999631,
+            "call_s": 0.004687839000325766,
+            "per_eval_s": 4.687839000325766e-05
+          },
+          "1000": {
+            "first_call_s": 11.386017353999705,
+            "compile_s": 11.370557479999661,
+            "call_s": 0.015459874000043783,
+            "per_eval_s": 1.5459874000043785e-05
+          }
+        },
+        "likelihood": {
+          "1": {
+            "first_call_s": 11.77309564899997,
+            "compile_s": 11.77031894699985,
+            "call_s": 0.0027767020001192577,
+            "per_eval_s": 0.0027767020001192577
+          },
+          "10": {
+            "first_call_s": 11.17775415799997,
+            "compile_s": 11.174351819000094,
+            "call_s": 0.0034023389998765197,
+            "per_eval_s": 0.00034023389998765196
+          },
+          "errors": {
+            "100": "XlaRuntimeError: RESOURCE_EXHAUSTED: Failed to launch CUDA kernel: loop_multiply_fusion_13; block dims: 128x1x1; grid dims: 3200x1x1; shared memory size: 0: CUDA_ERROR_OUT_OF_ME"
+          }
+        }
+      },
+      "profile_wall_s": 92.62320606599997
+    }
+  }
+}

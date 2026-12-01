@@ -1,0 +1,6 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "cpu_cores": 12,
+  "ram_gb": 179.4
+}
