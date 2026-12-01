@@ -42,15 +42,20 @@ a = ap.parse_args()
 
 def _teob(d):
     from EOBRun_module import EOBRunPy
-    d = {k: ([float(x) for x in v] if k == "freqs" else (float(v) if isinstance(v, (np.floating, float)) else v))
-         for k, v in d.items()}
+    d = {k: (float(v) if isinstance(v, (np.floating, float)) else v) for k, v in d.items()}
+    if FREQS is not None:
+        d["freqs"] = FREQS
     f, rh, ih, _, _ = EOBRunPy(d)
     return np.asarray(f), np.asarray(rh), np.asarray(ih)
 
 
+FREQS = None
 if a.step == "teob":
     import multiprocessing as mp
     calls = pickle.load(open(a.calls, "rb"))
+    fz = Path(a.calls).with_suffix(".freqs.npy")
+    if fz.exists():
+        FREQS = [float(x) for x in np.load(fz)]          # identical for every call; set before forking
     with mp.get_context("fork").Pool(a.procs) as pool:      # fork: workers must not re-run this script
         outs = []
         for k, o in enumerate(pool.imap(_teob, calls)):
@@ -74,14 +79,24 @@ params = vm.param_set(a.n, seed=a.seed)
 if a.step == "record":
     calls = []
 
+    first_freqs = []
+
     def recorder(d):
-        calls.append(dict(d))
+        d = dict(d)
         n = len(d["freqs"]) if "freqs" in d else ds.waveform_length + 256
         f = np.asarray(d["freqs"]) if "freqs" in d else np.arange(n) * d["df"]
+        if "freqs" in d:                          # identical for every call: keep one copy only
+            fr = np.asarray(d.pop("freqs"))
+            if not first_freqs:
+                first_freqs.append(fr)
+            assert np.array_equal(fr, first_freqs[0])
+        calls.append(d)
         return f, np.ones(n), np.zeros(n), None, None
 
     ds.waveform_generator = TEOBResumSGenerator(recorder)
     ds.generate_waveforms_from_params(params, model.downsampling_indices)
+    if first_freqs:
+        np.save(Path(a.calls).with_suffix(".freqs.npy"), first_freqs[0])
     pickle.dump(calls, open(a.calls, "wb"))
     print(f"recorded {len(calls)} TEOBResumS calls -> {a.calls}")
     sys.exit()

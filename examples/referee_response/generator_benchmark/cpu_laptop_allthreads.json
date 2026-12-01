@@ -1,0 +1,91 @@
+{
+  "device": "TFRT_CPU_0",
+  "platform": "macOS-15.7.9-x86_64-i386-64bit",
+  "processor": "i386",
+  "cpu_count": 8,
+  "threads": "all",
+  "xla_flags": "",
+  "jax": "0.4.31",
+  "jaxlib": "0.4.31",
+  "x64": true,
+  "configs": {
+    "bbh_td_hm": {
+      "description": "7 modes, 10 s at 8192 Hz",
+      "compile_s": 6.273455894999643,
+      "serial_median_s": 0.013540908999857493,
+      "serial_p10_s": 0.012718928400499863,
+      "serial_p90_s": 0.01655026300031751,
+      "batch_10_per_wf_s": 0.021916273500028182,
+      "batch_10_compile_s": 7.697284992000277,
+      "batch_100_per_wf_s": 0.02291917560998627,
+      "batch_100_compile_s": 9.94549544199981,
+      "batch_1000_per_wf_s": 0.1352445516379994,
+      "batch_1000_compile_s": 129.52344687299956
+    },
+    "bbh_fd_hm": {
+      "description": "7 modes, 10 s at 8192 Hz",
+      "compile_s": 9.718821174999903,
+      "serial_median_s": 0.0156469619996642,
+      "serial_p10_s": 0.014526742601083243,
+      "serial_p90_s": 0.016896062300475023,
+      "batch_10_per_wf_s": 0.022332365100010066,
+      "batch_10_compile_s": 6.438316490000943,
+      "batch_100_per_wf_s": 0.021629838690005274,
+      "batch_100_compile_s": 8.57730989599986,
+      "batch_1000_per_wf_s": 0.2786203881639995,
+      "batch_1000_compile_s": 171.5857024350007
+    },
+    "bbh_td_22": {
+      "description": "(2,2), 10 s at 2048 Hz",
+      "compile_s": 1.5054676899999322,
+      "serial_median_s": 0.0021672425000360818,
+      "serial_p10_s": 0.0014144248996672104,
+      "serial_p90_s": 0.012114299900895277,
+      "batch_10_per_wf_s": 0.0012507411000115098,
+      "batch_10_compile_s": 1.2456496079994395,
+      "batch_100_per_wf_s": 0.002611169109986804,
+      "batch_100_compile_s": 1.2250989130006928,
+      "batch_1000_per_wf_s": 0.002518812350001099,
+      "batch_1000_compile_s": 5.328261164000651
+    },
+    "bbh_fd_22": {
+      "description": "(2,2), 10 s at 2048 Hz",
+      "compile_s": 6.2040119799985405,
+      "serial_median_s": 0.0020161639995421865,
+      "serial_p10_s": 0.0017034858010447351,
+      "serial_p90_s": 0.00437390350070928,
+      "batch_10_per_wf_s": 0.0030891534999682333,
+      "batch_10_compile_s": 0.8213924479987327,
+      "batch_100_per_wf_s": 0.0019325822000064363,
+      "batch_100_compile_s": 1.854199684001287,
+      "batch_1000_per_wf_s": 0.0028866309429995455,
+      "batch_1000_compile_s": 3.981332391000251
+    },
+    "xas_fd": {
+      "description": "IMRPhenomXAS, 10 s at 2048 Hz, 15-1024 Hz",
+      "compile_s": 18.386958406999838,
+      "serial_median_s": 0.002182675500989717,
+      "serial_p10_s": 0.002104362801037496,
+      "serial_p90_s": 0.002370632399833994,
+      "batch_10_per_wf_s": 0.0014556091000486049,
+      "batch_10_compile_s": 21.60298956400038,
+      "batch_100_per_wf_s": 0.0011663675800082274,
+      "batch_100_compile_s": 21.249731842000983,
+      "batch_1000_per_wf_s": 0.002032484883999132,
+      "batch_1000_compile_s": 23.954638937999334
+    },
+    "bns_fd": {
+      "description": "mlgw-bns-jax, 4 s at 2048 Hz, 20-1024 Hz (4017 frequencies)",
+      "compile_s": 3.2894834269991406,
+      "serial_median_s": 0.002099547999932838,
+      "serial_p10_s": 0.002074114600145549,
+      "serial_p90_s": 0.0021576408997134424,
+      "batch_10_per_wf_s": 0.001904045499941276,
+      "batch_10_compile_s": 4.129610133999449,
+      "batch_100_per_wf_s": 0.0015746185900025011,
+      "batch_100_compile_s": 4.818406115999096,
+      "batch_1000_per_wf_s": 0.0017282022469989897,
+      "batch_1000_compile_s": 7.202141400999608
+    }
+  }
+}
