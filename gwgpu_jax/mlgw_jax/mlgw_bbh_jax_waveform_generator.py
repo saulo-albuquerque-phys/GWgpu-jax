@@ -306,10 +306,16 @@ class MLGWBBHGenerator:
             col(phi_0),          # (N, 1)
         ], axis=1)               # (N, 7)
 
-        if jit and modes is None:
-            return self._jit_all(theta_full, t_grid)
-        if jit and modes == (2, 2):
-            return self._jit_22(theta_full, t_grid)
+        # Map the single-event forward call over the rows. Passing the (N, 7) array to get_WF directly is
+        # NOT equivalent: the upstream mode_generator_NN.get_red_coefficients takes [0][0] of the network
+        # output, so every row would get the PCA coefficients of row 0 (wrong waveforms for rows > 0).
+        if modes is None:
+            single = lambda th, tg: self._gen.get_WF(th, tg, modes=None)
+        elif modes == (2, 2):
+            single = lambda th, tg: self._gen.get_WF(th, tg, modes=(2, 2))
+        else:
+            single = lambda th, tg: self._gen.get_WF(th, tg, modes=modes)
+        batched = jax.vmap(single, in_axes=(0, None))
         if jit:
-            return jax.jit(lambda th, tg: self._gen.get_WF(th, tg, modes=modes))(theta_full, t_grid)
-        return self._gen.get_WF(theta_full, t_grid, modes=modes)
+            batched = jax.jit(batched)
+        return batched(theta_full, t_grid)
