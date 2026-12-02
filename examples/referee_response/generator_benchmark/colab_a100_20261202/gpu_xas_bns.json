@@ -1,0 +1,47 @@
+{
+  "device": "cuda:0",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count": 12,
+  "threads": null,
+  "xla_flags": "",
+  "jax": "0.11.1",
+  "jaxlib": "0.11.1",
+  "x64": true,
+  "configs": {
+    "xas_fd": {
+      "description": "IMRPhenomXAS, 10 s at 2048 Hz, 15-1024 Hz",
+      "compile_s": 14.058113957000387,
+      "serial_median_s": 0.0005238405001364299,
+      "serial_p10_s": 0.0005068489004770527,
+      "serial_p90_s": 0.0005540766011108645,
+      "batch_10_per_wf_s": 6.356789999699686e-05,
+      "batch_10_compile_s": 20.827480508000008,
+      "batch_100_per_wf_s": 9.652829994593049e-06,
+      "batch_100_compile_s": 21.97084698300023,
+      "batch_1000_per_wf_s": 4.095431999303401e-06,
+      "batch_1000_compile_s": 22.071802889000537,
+      "batch_10000_per_wf_s": 3.5075474001132533e-06,
+      "batch_10000_compile_s": 22.558557686001222,
+      "batch_100000_per_wf_s": 2.8194381399953273e-06,
+      "batch_100000_compile_s": 23.38923818100011
+    },
+    "bns_fd": {
+      "description": "mlgw-bns-jax, 4 s at 2048 Hz, 20-1024 Hz (4017 frequencies)",
+      "compile_s": 3.2478512979996594,
+      "serial_median_s": 0.0007512985002904315,
+      "serial_p10_s": 0.0007040047996270005,
+      "serial_p90_s": 0.0008164595010384801,
+      "batch_10_per_wf_s": 8.632420012872899e-05,
+      "batch_10_compile_s": 4.1320579149996775,
+      "batch_100_per_wf_s": 1.3439779995678692e-05,
+      "batch_100_compile_s": 5.269370920001165,
+      "batch_1000_per_wf_s": 5.643360000249232e-06,
+      "batch_1000_compile_s": 4.858618293999825,
+      "batch_10000_per_wf_s": 5.049003800013452e-06,
+      "batch_10000_compile_s": 4.762884290001239,
+      "batch_100000_per_wf_s": null,
+      "batch_100000_error": "JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 31.51GiB with allocator GPU_0_bfc on device 0. [tf-allocator-allocation-error=''] [executable_name='jit_bns']"
+    }
+  }
+}
