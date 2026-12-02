@@ -108,7 +108,10 @@ def build(name):
 
         return (fd if "_fd_" in name else td), bbh_thetas, f"{'7 modes' if hm else '(2,2)'}, 10 s at {srate:.0f} Hz"
     if name == "xas_fd":
-        from ripplegw.waveforms import IMRPhenomXAS
+        try:
+            from ripplegw.waveforms import IMRPhenomXAS
+        except ImportError:  # ripplegw >= 0.5 moved the CBC models
+            from ripplegw.waveforms.cbc.IMRPhenomX import IMRPhenomXAS
         f = jnp.arange(15.0, 1024.0 + 1e-9, 0.1)
 
         def xas(th):
