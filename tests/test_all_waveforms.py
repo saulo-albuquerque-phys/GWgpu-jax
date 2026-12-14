@@ -18,7 +18,7 @@ print("=" * 60)
 print("1. ripplegw  |  IMRPhenomD  |  frequency-domain  |  BBH")
 print("=" * 60)
 
-from ripplegw.waveforms import IMRPhenomD
+from gwgpu_jax.gwgpu_jax_ripple_compat import IMRPhenomD
 
 theta_ripple = jnp.array([28.3, 0.247, 0.5, -0.3, 440.0, 7.0, 0.0])
 f = jnp.linspace(20.0, 1024.0, 4096)

@@ -80,9 +80,10 @@ arXiv:2402.10797) if you use this sampler.
 
 ### Requirements
 
-- **Python 3.11 or 3.12** — the `mlgw` extra installs TensorFlow < 2.16 (Keras 2)
-  on 3.11 and TensorFlow ≥ 2.16 (Keras 3) on 3.12 (current Google Colab); both give
-  bit-identical mlgw waveforms. Python 3.13 is not supported.
+- **Python 3.11, 3.12 or 3.13** — the `mlgw` extra installs TensorFlow < 2.16 (Keras 2)
+  on 3.11 and TensorFlow ≥ 2.16 (Keras 3) on 3.12 and 3.13; both give
+  bit-identical mlgw waveforms. Python 3.13 (the current Google Colab image) needs
+  a jax recent enough to have 3.13 wheels (≥ 0.4.34).
 - **JAX ≥ 0.4.31** (no upper bound; checked with 0.4.31, 0.4.38, 0.5.2 and 0.12). `jax`, `jaxlib`
   and the CUDA plugin must come from the same release. On Google Colab use the image's own jax —
   the Colab notebooks keep it, freeze it with a pip constraints file before installing gwgpu_jax,
@@ -127,7 +128,10 @@ net  = gwgpu_jax.Network.from_names(["H1", "L1"], grid)
 gwgpu_jax.compat.attach_event_to_network(net, "GW150914", estimate_psd=True)
 ```
 
-The full ready-to-run version is in [`examples/gwgpu_jax_colab_pe.ipynb`](examples/gwgpu_jax_colab_pe.ipynb).
+Ready-to-run Colab notebooks:
+[`ripplegw` GW150914](examples/public_Parameter_Estimation_ripplegw_GW150914_acceptance_walk.ipynb),
+[`mlgw_bbh_jax` GW150914](examples/public_Parameter_Estimation_mlgw_bbh_GW150914_acceptance_walk.ipynb) and
+[`mlgw_bns_jax` GW170817](examples/public_Parameter_Estimation_MLGW_BNS_JAX_GW170817_tc95_acceptance_walk.ipynb).
 
 ### Editable local install (development)
 
@@ -158,9 +162,10 @@ source venv_full/bin/activate
 This installs **ripplegw + mlgw_bns_jax + mlgw_bbh_jax + blackjax-ns together**
 (TensorFlow 2.15, jax 0.4.31, numpy 1.26.4; see `requirements-full.txt` for the
 full pinned lock) and runs the smoke test below to confirm all four coexist in
-one process. Verified from a clean build. The hard ceilings are `jax < 0.5`
-(blackjax-ns fork) and `tensorflow < 2.16` (2.16 switched to Keras 3, which
-breaks the mlgw_bbh loader).
+one process. Verified from a clean build. This is the environment the paper's
+validation runs used; its pins are not hard limits — newer stacks (Python 3.12/3.13,
+TensorFlow ≥ 2.16 with Keras 3, jax up to 0.12) give the same waveforms, see
+[Requirements](#requirements).
 
 ### Acceptance-walk environment (this branch's sampler) — recommended
 
@@ -204,7 +209,7 @@ pip install "jax[cpu]==0.4.31" "jaxlib==0.4.31"
 pip install "blackjax @ git+https://github.com/handley-lab/blackjax.git@dedbf11da33eb5ca286f6731e2c51f2b254b953f"
 
 # TensorFlow 2.15 + tf2jax (required for mlgw_bbh_jax / mlgw_bns_jax).
-# Must stay < 2.16 — TF 2.16 ships Keras 3 and breaks the mlgw_bbh loader.
+# TF 2.15 (Keras 2) reproduces the paper environment; TF >= 2.16 (Keras 3) also works.
 pip install "tensorflow==2.15.1" "tf2jax==0.3.6"
 
 # Pin numpy (JAX 0.4.31 needs >=1.22; TF 2.15 accepts <2.0, so 1.26.4 fits both)

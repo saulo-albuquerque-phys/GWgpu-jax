@@ -24,7 +24,7 @@ Usage:
 import jax.numpy as jnp
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
-from ripplegw.waveforms import IMRPhenomD
+from gwgpu_jax.gwgpu_jax_ripple_compat import IMRPhenomD
 
 # ── Parameters ────────────────────────────────────────────────────────────────
 # GW150914-like binary black hole

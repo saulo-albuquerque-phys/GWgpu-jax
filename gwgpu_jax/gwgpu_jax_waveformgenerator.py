@@ -99,8 +99,9 @@ from gwgpu_jax.gwgpu_jax_timefrequencydomain_utils import TimeFrequencyGrid
 # ── ripplegw waveforms ───────────────────────────────────────────────────────
 # Note: the (m1, m2) → (Mc, eta) helper used to live at ``ripplegw.ms_to_Mc_eta``
 # but its import path moved between 0.0.9 and 0.0.10, so we inline the math
-# below rather than depend on a specific upstream layout.
-from ripplegw.waveforms import (
+# below rather than depend on a specific upstream layout. The waveform modules
+# themselves moved in ripplegw 0.3 — gwgpu_jax_ripple_compat handles both layouts.
+from gwgpu_jax.gwgpu_jax_ripple_compat import (
     IMRPhenomD,
     IMRPhenomXAS,
     IMRPhenomD_NRTidalv2,

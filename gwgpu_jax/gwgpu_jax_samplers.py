@@ -118,7 +118,7 @@ def build_ripplegw_waveform_fn(
     applied here; they are handled by the projection layer inside the
     sampler.
     """
-    from ripplegw.waveforms import (
+    from gwgpu_jax.gwgpu_jax_ripple_compat import (
         IMRPhenomD, IMRPhenomXAS, IMRPhenomD_NRTidalv2, IMRPhenomPv2,
     )
 
